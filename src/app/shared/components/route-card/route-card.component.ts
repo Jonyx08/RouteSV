@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouteSummary } from '../../../core/models/route.model';
 
@@ -12,9 +12,23 @@ export class RouteCardComponent {
   readonly variant = input<'default' | 'map'>('default');
   readonly selected = input(false);
 
+  readonly vehicleLabel = computed(() => (this.route().type === 'MICROBUS' ? 'Microbús' : 'Bus'));
+
   readonly pay = output<RouteSummary>();
   readonly viewOnMap = output<RouteSummary>();
   readonly toggleSave = output<RouteSummary>();
+
+  onCardClick(): void {
+    if (this.variant() !== 'map' || this.selected()) return;
+    this.closeDropdown();
+    this.viewOnMap.emit(this.route());
+  }
+
+  onCardKeySpace(event: Event): void {
+    if (this.variant() !== 'map' || this.selected()) return;
+    event.preventDefault();
+    this.onCardClick();
+  }
 
   onPayClick(event: MouseEvent): void {
     event.stopPropagation();

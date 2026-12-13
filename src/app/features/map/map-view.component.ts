@@ -89,6 +89,7 @@ export class MapViewComponent implements AfterViewInit, OnDestroy {
   });
   readonly selectedRoute = this.busRouteService.selectedRoute;
   readonly selectedRouteDetail = this.busRouteService.selectedRouteDetail;
+  readonly isLoadingRoutes = this.busRouteService.isLoading;
   readonly isAuthenticated = this.authService.isAuthenticated;
   readonly isLocating = signal(false);
   readonly isLoadingRoute = signal(false);

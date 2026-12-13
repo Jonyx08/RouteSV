@@ -18,15 +18,39 @@ describe('RouteCardComponent', () => {
     TestBed.configureTestingModule({ imports: [RouteCardComponent] });
   });
 
-  it('no expone una acción de selección en ninguna variante', () => {
+  it('muestra la etiqueta de tipo de unidad (Bus / Microbús)', () => {
     const fixture = TestBed.createComponent(RouteCardComponent);
+    fixture.componentRef.setInput('route', route);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Bus');
+
+    fixture.componentRef.setInput('route', { ...route, type: 'MICROBUS' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Microbús');
+  });
+
+  it('permite seleccionar una tarjeta no seleccionada al hacer clic en la variante del mapa', () => {
+    const fixture = TestBed.createComponent(RouteCardComponent);
+    const component = fixture.componentInstance;
+    const emitSpy = vi.spyOn(component.viewOnMap, 'emit');
     fixture.componentRef.setInput('route', route);
     fixture.componentRef.setInput('variant', 'map');
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('button[aria-label^="Seleccionar"]')).toBeNull();
-    expect(fixture.nativeElement.querySelector('article')!.getAttribute('role')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.absolute.inset-0')).toBeNull();
+    const article = fixture.nativeElement.querySelector('article') as HTMLElement;
+    expect(article.getAttribute('role')).toBe('button');
+
+    // Abrir el menú de tres puntos no dispara la selección de la tarjeta
+    const menuButton = fixture.nativeElement.querySelector(
+      'button[aria-label="Más opciones para la ruta 88-A"]',
+    ) as HTMLButtonElement;
+    menuButton.click();
+    expect(emitSpy).not.toHaveBeenCalled();
+
+    // Hacer clic en la tarjeta sí selecciona la ruta en el mapa
+    article.click();
+    expect(emitSpy).toHaveBeenCalledTimes(1);
+    expect(emitSpy).toHaveBeenCalledWith(route);
   });
 
   it('mantiene selected como estado visual en la variante del mapa', () => {

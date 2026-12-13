@@ -49,6 +49,7 @@ describe('MapViewComponent', () => {
     routes: signal<RouteSummary[]>([route]),
     selectedRoute: signal<RouteSummary | null>(null),
     selectedRouteDetail: signal<RouteDetail | null>(null),
+    isLoading: signal(false),
     searchRoutes: vi.fn(() => [route]),
     selectRoute: vi.fn(),
     getRouteDetail: vi.fn(() => of(detail)),
