@@ -1,6 +1,14 @@
 # RouteSv - Frontend
 
-Sistema web y móvil (_Mobile-First_) para el monitoreo interactivo de rutas de transporte público (microbuses y autobuses) y cobro digital de pasajes en San Salvador, El Salvador.
+Sistema web y móvil (_Mobile-First_) para el monitoreo interactivo de rutas de transporte público (microbuses y autobuses) y cobro digital de pasajes en San Miguel, El Salvador.
+
+> **Créditos del equipo ([@RouteSv](https://github.com/RouteSv)):** Este repositorio es un despliegue personal con el historial completo del proyecto colaborativo original **[RouteSv/RouteSv-Frontend](https://github.com/RouteSv/RouteSv-Frontend)**, construido en equipo junto a:
+> - **Julio Ventura** ([@sigmajulio](https://github.com/sigmajulio))
+> - **Anderson Reyes** ([@Ez3xd](https://github.com/Ez3xd))
+> - **José Arístides Zelaya Parada** ([@Jazp7](https://github.com/Jazp7))
+> - **Evelin Morales** ([@LinaFlores17](https://github.com/LinaFlores17))
+> - **JOrtezCodes** ([@joelortz](https://github.com/joelortz))
+> - **Jonathan De la O** ([@Jonyx08](https://github.com/Jonyx08))
 
 ---
 
